@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krish Patel</title>
 <meta name="description" content="Krish Patel: CS and Computer Integrated Surgery at Johns Hopkins, U.S. Presidential Scholar, Cofounder @ Corpus">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kkpatel25.github.io/">
+<meta property="og:title" content="Krish Patel">
+<meta property="og:description" content="Computer Science at Johns Hopkins. Vision-language models for brain MRI. Co-founder of Corpus.">
+<meta property="og:image" content="https://kkpatel25.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kkpatel25.github.io/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,13 +94,21 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
 .now li{padding:14px 0;border-top:1px solid var(--line)}
 .now li:first-child{border-top:0;padding-top:4px}
 .now li b{font-weight:600}
-@media(max-width:700px){.now{grid-template-columns:1fr}}
+.now{display:block}
+.now h2{margin-bottom:18px}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.selcard{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.selcard:hover{border-color:var(--sea);transform:translateY(-2px)}
+.selcard b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:21px;line-height:1.2}
+.selcard span{color:var(--soft);font-size:15px}
+.selcard em{font-style:normal;font-weight:600;color:var(--sea);font-size:15px;margin-top:auto;padding-top:6px}
+.selcard .now-tag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--sea);background:var(--shallow);border-radius:999px;padding:2px 10px}
 </style>
 <main id="home" class="view">
   <section class="wrap hero">
     <div>
       <h1>Krish Patel</h1>
-      <p class="lede">I'm a computer science student at Johns Hopkins. I build vision-language models that read brain MRI, and I co-founded Corpus, a memory layer for research labs.</p>
+      <p class="lede">I'm a computer science student at Johns Hopkins. I build vision-language models that read brain MRI, and I co-founded Corpus, a shared knowledge layer for research labs and companies.</p>
       <div class="links">
         <a class="main" href="mailto:kpate156@jh.edu">kpate156@jh.edu</a>
         <a href="https://github.com/kkpatel25">GitHub</a>
@@ -109,11 +128,21 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
   </section>
 
   <section class="wrap now">
-    <h2>What I'm working on</h2>
-    <ul>
-      <li><b>BrainDiff and Rad-Δ.</b> A longitudinal vision-language model for brain MRI reports, plus a metric that checks whether a report gets the change between scans right. Now on arXiv.</li>
-      <li><b>Corpus.</b> A knowledge graph and memory layer for R&amp;D, piloting in 8 research labs as part of the FUEL accelerator.</li>
-    </ul>
+    <h2>Selected work</h2>
+    <div class="sel">
+      <a class="selcard" href="#research">
+        <span class="now-tag">Now</span>
+        <b>BrainDiff and Rad-Δ</b>
+        <span>A longitudinal vision-language model for brain MRI reports, plus a metric that checks whether a report gets the change between scans right.</span>
+        <em>Read the research</em>
+      </a>
+      <a class="selcard" href="#projects">
+        <span class="now-tag">Now</span>
+        <b>Corpus</b>
+        <span>A shared knowledge layer that connects a team's tools into one verified graph. Piloting in 8 research labs as part of the FUEL accelerator.</span>
+        <em>See projects</em>
+      </a>
+    </div>
   </section>
 
   <section class="wrap beachhead">
@@ -150,6 +179,9 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
 .plinks a{margin-right:14px;font-weight:500}
 .role-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
 .role-head time{color:var(--soft);font-size:15px;white-space:nowrap}
+.page>figure.figwide{max-width:100%;margin:8px 0 20px}
+.figwide img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.figwide figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:760px}
 </style>
 <main id="research" class="view" hidden>
   <section class="wrap page">
@@ -163,6 +195,10 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
       <p>When radiologists read a follow-up MRI, what matters is what changed since the last scan. BrainDiff is, to our knowledge, the first longitudinal vision-language system for brain MRI reporting. Rad-Δ is a metric that checks whether a report gets interval change right, which existing metrics miss. BrainDiff has the best change agreement of all compared systems, including much larger models, while using about 8× fewer visual tokens.</p>
       <p class="plinks"><a href="https://arxiv.org/abs/2609.00593">arXiv</a><a href="https://github.com/jhuldr/BrainDiff">Code</a></p>
     </div>
+    <figure class="figwide">
+      <a href="braindiff-figure.jpg"><img src="braindiff-figure.jpg" alt="Figure from the paper comparing reports from BrainDiff, MedGemma, Qwen3-VL and NeuroVFM on the same pair of brain MRI scans, with a margin table and a chart of reader score against visual tokens." loading="lazy" width="3087" height="1215"></a>
+      <figcaption>The same pair of scans reported by five systems. Only BrainDiff (top) gets the change right: lesions that grew, matching the reference report. The chart shows reader scores on changed pairs against the number of visual tokens each model uses. Click to enlarge.</figcaption>
+    </figure>
     <div class="entry">
       <h3>BrainDiff: Longitudinal Report Generation for Multimodal Brain MRI</h3>
       <p class="meta"><b>K. Patel</b>, P. Liu. arXiv preprint (v1), 2026.</p>
@@ -234,6 +270,11 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
 .proj .plinks{margin-top:auto;padding-top:12px}
 .proj.big{grid-column:1/-1;background:var(--shallow);border-color:transparent}
 .proj.big h3{font-size:28px}
+.proj.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:28px;align-content:start}
+.proj.big>*{grid-column:1}
+.proj.big .bigimg{grid-column:2;grid-row:1/span 6;align-self:center}
+.bigimg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:760px){.proj.big{grid-template-columns:1fr}.proj.big .bigimg{grid-column:1;grid-row:auto;margin-bottom:14px}}
 .more{margin-top:48px}
 .more h2{font-size:26px}
 .more ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 32px}
@@ -245,17 +286,12 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
     <h1 style="font-size:clamp(36px,5vw,48px)">Projects</h1>
     <div class="grid">
       <article class="proj big">
+        <a class="bigimg" href="https://corpuslabs.org/"><img src="corpus.png" alt="Corpus knowledge graph linking records from tools like HubSpot, Stripe, Slack and Zendesk" width="1310" height="924" loading="lazy"></a>
         <h3>Corpus</h3>
         <p class="role">Co-founder, April 2026 – now</p>
-        <p>A knowledge graph and AI agent framework that is the memory layer for research labs. It takes in meeting transcripts, experiment data and research documents so a lab's know-how stays when people leave. I built the backend and the researcher-facing features from the ground up. Piloting in 8 labs, accepted to the Johns Hopkins Pava Center FUEL accelerator, and interviewed with a16z, Y Combinator, PearX and Elbow Grease. Built with Parshwa Shah and Aryan Singh.</p>
+        <p>A shared knowledge layer for research labs and companies. Corpus connects the tools a team already uses, from meeting transcripts, experiment data and research documents to CRM, billing and support, into one verified knowledge graph. It catches where those sources disagree, so people and AI tools work from the same facts. I built the backend and core features from the ground up. Piloting in 8 labs, accepted to the Johns Hopkins Pava Center FUEL accelerator, and interviewed with a16z, Y Combinator, PearX and Elbow Grease. Built with Parshwa Shah and Aryan Singh.</p>
         <p class="stack">React, Node.js, FastAPI, PostgreSQL</p>
-      </article>
-      <article class="proj">
-        <h3>BrainDiff and Rad-Δ</h3>
-        <p class="role">Research, 2026</p>
-        <p>A longitudinal vision-language system for brain MRI reports, plus a metric that checks whether reports get the change between scans right.</p>
-        <p class="stack">PyTorch DDP, LoRA, Transformers, MONAI</p>
-        <p class="plinks"><a href="https://github.com/jhuldr/BrainDiff">Code</a><a href="https://arxiv.org/abs/2609.00593">Paper</a></p>
+        <p class="plinks"><a href="https://corpuslabs.org/">corpuslabs.org</a></p>
       </article>
       <article class="proj">
         <h3>StrokeCLIP</h3>
@@ -353,16 +389,9 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
   <section class="wrap page">
     <h1>About</h1>
     <p style="font-size:18px;margin-top:16px">I'm Krish, a computer science student at Johns Hopkins with a minor in Computer Integrated Surgery, finishing a year early in 2028.</p>
-    <p>Right now I'm teaching medical AI models to reason about what changes between brain scans over time. I'm also building Corpus, a startup that gives research labs a memory. I'm a certified EMT on the premed track, and I want to work where medicine meets robotics and medical devices.</p>
+    <p>Right now I'm teaching medical AI models to reason about what changes between brain scans over time. I'm also building Corpus, a startup that gives research labs and companies a shared memory. I'm a certified EMT on the premed track, and I want to work where medicine meets robotics and medical devices.</p>
     <p>Aside from academics, I'm usually near water. I love beaches and swimming and take any excuse to get to the coast. I speak English, Gujarati and Hindi.</p>
     <p>If you want to talk about research, startups or medtech, <a href="#contact">get in touch</a>.</p>
-
-    <div class="facts">
-      <div class="fact"><b>4.0</b><span>GPA at Johns Hopkins</span></div>
-      <div class="fact"><b>1 of 161</b><span>U.S. Presidential Scholars, 2025</span></div>
-      <div class="fact"><b>5</b><span>papers and manuscripts</span></div>
-      <div class="fact"><b>36</b><span>ACT</span></div>
-    </div>
 
     <h2>Honors</h2>
     <ul class="inv">
@@ -371,7 +400,7 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
       <li><b>HopHacks 2026</b>, Best Healthcare Hack and Auctor AI's From Conversation to Action Prize, for Cohort</li>
       <li><b>National Merit Scholar</b>, one of 2,500</li>
       <li><b>Congressional App Challenge</b>, 2022 winner for Oklahoma's 5th District, for Smart Carpool</li>
-      <li><b>ISEF 2025</b> presenter</li>
+      <li><b>ISEF 2025</b> finalist</li>
       <li><b>Dean's List</b>, every semester</li>
       <li><b>Phi Beta Kappa Award</b>, Casady School</li>
       <li><b>Alumni Award</b>, Casady School</li>
@@ -380,15 +409,12 @@ nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
     <h2>Timeline</h2>
     <ul class="tl">
       <li><time>Nov 2026</time><b>BrainDiff v2 and Rad-Δ</b><span>Posted the new version on arXiv</span></li>
-      <li><time>Sep 2026</time><b>Won HopHacks</b><span>Best Healthcare Hack and Auctor AI's prize, for Cohort</span></li>
       <li><time>Aug 2026</time><b>Became an EMT</b><span>NREMT certified</span></li>
       <li><time>Apr 2026</time><b>Co-founded Corpus</b><span>Later accepted to the Johns Hopkins FUEL accelerator</span></li>
       <li><time>Nov 2025</time><b>Joined the Liu Lab</b><span>Johns Hopkins, vision-language models for brain MRI</span></li>
-      <li><time>Aug 2025</time><b>Started at Johns Hopkins</b><span>Hodson Trust Scholar, Computer Science and Computer Integrated Surgery</span></li>
-      <li><time>2025</time><b>U.S. Presidential Scholar</b><span>One of 161 nationwide; presented at ISEF and published in GeroScience</span></li>
-      <li><time>2025</time><b>Graduated from Casady School</b><span>Phi Beta Kappa Award and Alumni Award</span></li>
+      <li><time>Aug 2025</time><b>Started at Johns Hopkins</b><span>Computer Science, with a minor in Computer Integrated Surgery</span></li>
+      <li><time>2025</time><b>Graduated from Casady School</b></li>
       <li><time>May 2024</time><b>Joined the Oh Lab</b><span>OU Health Stephenson Cancer Center</span></li>
-      <li><time>2022</time><b>Won the Congressional App Challenge</b><span>Smart Carpool, Oklahoma's 5th District</span></li>
       <li><time>May 2022</time><b>Started research</b><span>Csiszar Lab at the University of Oklahoma Health Sciences Center</span></li>
     </ul>
 
