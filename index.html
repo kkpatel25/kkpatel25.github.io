@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Patel</title>
+<meta name="description" content="Krish Patel | CS + Computer Integrated Surgery @ Johns Hopkins | U.S. Presidential Scholar | Cofounder @ Corpus | Multimodal LLMs for Medical Imaging">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, personal, a morning at the shore; the work speaks plainly.
+   IDEA: the shoreline. Water sits on top, sand below, and visitors write in the sand until the tide clears it.
+   PICTURE: a full-width sand canvas with a live wave edge on the home page.
+   COLOUR and TYPE: deep sea ink, sea blue, pale foam ground, a strip of warm sand; Young Serif titles, Figtree text.
+   LAYOUT: name and links on top, the sand band across the full width, then short lists; inner pages are one calm column. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f8fb,#0a1b2b);--ink:light-dark(#0e2a44,#e2edf5);--soft:light-dark(#47627a,#9db4c6);--sea:light-dark(#1d6fa3,#6cb8e6);--shallow:light-dark(#cfe6f2,#14324b);--line:light-dark(#d5e3ec,#1f3a52);--sand:light-dark(#ecdfc6,#3b3428);--card:light-dark(#ffffff,#0f2438)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--sea);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px}
+.brand{font-family:"Young Serif",serif;font-size:21px;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);background:var(--shallow)}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#home">Krish Patel</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#about">About</a>
+  </nav>
+</div></header>
+
+<!-- HOME -->
+<style>
+.hero{padding-block:clamp(36px,6vw,72px) clamp(24px,3vw,36px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photos{margin:0;position:relative;width:100%;max-width:380px;justify-self:end;aspect-ratio:4/5}
+.photos::before{content:"";position:absolute;inset:0;border-radius:18px;background:var(--shallow);transform:rotate(4deg) translate(10px,6px)}
+.frame{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:var(--sand);box-shadow:0 18px 40px -18px rgba(14,42,68,.45);transform:rotate(-2deg);border:6px solid var(--card)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 6s ease}
+.frame img.on{opacity:1;transform:scale(1)}
+.dots{position:absolute;left:0;right:0;bottom:-34px;display:flex;justify-content:center;gap:6px}
+.dots button{width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+.dots button[aria-current=true]::after{background:var(--sea);width:20px;border-radius:4px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photos{justify-self:start;max-width:320px;margin:8px 0 36px 6px}}
+.hero h1{font-size:clamp(40px,6vw,58px);letter-spacing:-.01em}
+.hero p.lede{font-size:clamp(18px,2vw,21px);max-width:36em;margin:16px 0 0;color:var(--ink)}
+.where{color:var(--soft);margin:10px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--card);font-weight:500}
+.links a:hover{border-color:var(--sea);color:var(--sea)}
+.links a.main{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.beachhead{padding-top:clamp(20px,3vw,36px);border-top:1px solid var(--line)}
+.beachhead h2{font-size:30px}
+.beachhead p{max-width:40em;color:var(--soft);margin:10px 0 0}
+.shore{position:relative;height:clamp(320px,52vh,500px);background:var(--sand);border-top:1px solid var(--line)}
+.shore canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.shorebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-block:18px 14px}
+.tools{display:flex;flex-wrap:wrap;gap:4px;background:var(--shallow);border-radius:999px;padding:4px}
+.tools button{font:inherit;font-weight:600;color:var(--soft);background:transparent;border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(14,42,68,.15)}
+.tidebtn{font:inherit;font-weight:600;color:var(--sea);background:transparent;border:1px solid var(--sea);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.tidebtn:hover{background:var(--shallow)}
+.hint{color:var(--soft);font-size:14px;padding-block:12px 28px;margin-block:0}
+.now{padding-block:clamp(28px,4vw,52px) clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
+.now h2{font-size:30px}
+.now ul{list-style:none;margin:0;padding:0}
+.now li{padding:14px 0;border-top:1px solid var(--line)}
+.now li:first-child{border-top:0;padding-top:4px}
+.now li b{font-weight:600}
+@media(max-width:700px){.now{grid-template-columns:1fr}}
+</style>
+<main id="home" class="view">
+  <section class="wrap hero">
+    <div>
+      <h1>Krish Patel</h1>
+      <p class="lede">I'm a computer science student at Johns Hopkins. I build vision-language models that read brain MRI, and I co-founded Corpus, a memory layer for research labs.</p>
+      <div class="links">
+        <a class="main" href="mailto:kpate156@jh.edu">kpate156@jh.edu</a>
+        <a href="https://github.com/kkpatel25">GitHub</a>
+        <a href="https://www.linkedin.com/in/krish-k-patel/">LinkedIn</a>
+        <a href="#research">Read my research</a>
+      </div>
+    </div>
+    <figure class="photos" id="photos" aria-label="Photos of Krish">
+      <div class="frame">
+        <img src="img/photo1.jpg" alt="Krish in front of the Golden Gate Bridge" style="object-position:22% 45%" class="on">
+        <img src="img/photo2.jpg" alt="Krish with friends on campus" style="object-position:50% 30%">
+        <img src="img/photo4.jpg" alt="Waves on the beach below the Golden Gate Bridge" style="object-position:30% 55%">
+        <img src="img/photo6.jpg" alt="Krish in a suit with his finalist badge at ISEF 2025" style="object-position:50% 30%">
+      </div>
+      <div class="dots"></div>
+    </figure>
+  </section>
+
+  <section class="wrap now">
+    <h2>What I'm working on</h2>
+    <ul>
+      <li><b>BrainDiff and Rad-Δ.</b> A longitudinal vision-language model for brain MRI reports, plus a metric that checks whether a report gets the change between scans right. Now on arXiv.</li>
+      <li><b>Corpus.</b> A knowledge graph and memory layer for R&amp;D, piloting in 8 research labs as part of the FUEL accelerator.</li>
+    </ul>
+  </section>
+
+  <section class="wrap beachhead">
+    <h2>Down by the water</h2>
+    <p>I love beaches and swimming, so I added a small one here. You can draw in the sand, build a castle or move the shells around. Every so often the tide clears it.</p>
+  </section>
+  <div class="wrap shorebar" role="toolbar" aria-label="Beach tools">
+    <div class="tools">
+      <button type="button" data-tool="draw" aria-pressed="true">Draw</button>
+      <button type="button" data-tool="tower" aria-pressed="false">Tower</button>
+      <button type="button" data-tool="wall" aria-pressed="false">Wall</button>
+      <button type="button" data-tool="flag" aria-pressed="false">Flag</button>
+    </div>
+    <button id="tide" class="tidebtn" type="button">Bring the tide in</button>
+  </div>
+  <div class="shore" id="shore"><canvas id="sand" aria-label="A beach. Draw in the sand, build sandcastle towers and walls, and drag shells around. Waves wash things away."></canvas></div>
+  <p class="wrap hint" id="hint">Tap the sand to place a tower. Tap a tower again to make it taller.</p>
+</main>
+
+<!-- RESEARCH -->
+<style>
+.page{padding-block:clamp(36px,6vw,72px) clamp(48px,6vw,80px)}.page>*{max-width:760px}
+.page>h1{font-size:clamp(36px,5vw,48px)}
+.page>p.intro{font-size:18px;color:var(--soft);margin:14px 0 0}
+.page h2{font-size:26px;margin:48px 0 6px}
+.entry{padding:20px 0;border-top:1px solid var(--line)}
+.entry:first-of-type{border-top:0}
+.entry h3{font-size:20px;line-height:1.25}
+.meta{color:var(--soft);font-size:15px;margin:6px 0 0}
+.entry p{margin:8px 0 0}
+.entry ul{margin:8px 0 0;padding-left:1.1em}.entry li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--sea);background:var(--shallow);border-radius:999px;padding:2px 10px;margin:0 6px 4px 0;white-space:nowrap}
+.status{display:inline-block;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:4px;white-space:nowrap;vertical-align:2px}
+.plinks a{margin-right:14px;font-weight:500}
+.role-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.role-head time{color:var(--soft);font-size:15px;white-space:nowrap}
+</style>
+<main id="research" class="view" hidden>
+  <section class="wrap page">
+    <h1>Research</h1>
+    <p class="intro">I work on medical AI, mostly for the brain. I started in 2022 with mouse brain histology, moved on to transcriptomics, and now build vision-language models that compare MRI scans over time and report what changed.</p>
+
+    <h2>Publications</h2>
+    <div class="entry">
+      <h3>Longitudinal Report Generation for Multimodal Brain MRI: A Change-Focused Metric and Vision-Language System</h3>
+      <p class="meta"><b>K. Patel</b>, P. Liu. arXiv preprint, 2026.</p>
+      <p>When radiologists read a follow-up MRI, what matters is what changed since the last scan. BrainDiff is, to our knowledge, the first longitudinal vision-language system for brain MRI reporting. Rad-Δ is a metric that checks whether a report gets interval change right, which existing metrics miss. BrainDiff has the best change agreement of all compared systems, including much larger models, while using about 8× fewer visual tokens.</p>
+      <p class="plinks"><a href="https://arxiv.org/abs/2609.00593">arXiv</a><a href="https://github.com/jhuldr/BrainDiff">Code</a></p>
+    </div>
+    <div class="entry">
+      <h3>BrainDiff: Longitudinal Report Generation for Multimodal Brain MRI</h3>
+      <p class="meta"><b>K. Patel</b>, P. Liu. arXiv preprint (v1), 2026.</p>
+      <p>The first version of BrainDiff, which brought two imaging timepoints into a multimodal LLM by adapting frozen NeuroVFM and Qwen3-14B backbones with LoRA. Counterfactual ablations showed the model could lean on the prior report instead of the images, so I designed a counterfactual grounding objective and a staged curriculum that raised image reliance 2.5×. It beat NeuroVFM on interval-change accuracy (41.7% vs. 32.6%) and kept 91% of its performance on an external multi-site cohort.</p>
+      <p class="plinks"><a href="https://arxiv.org/abs/2609.00593v2">arXiv</a><a href="https://github.com/jhuldr/BrainDiff/releases/tag/v1.0.0">Code (v1.0.0)</a></p>
+    </div>
+    <div class="entry">
+      <h3>Molecular Profiles for Predicting Physical Performance Improvements After Training</h3>
+      <p class="meta">In submission.</p>
+      <p>Machine learning on pre-training skeletal muscle RNA-seq from the PHITE cohort to predict gains in VO2peak and peak power. Gene expression explains up to 70% of the variance in training outcomes. Presented at ISEF 2025.</p>
+      <p class="plinks"><a href="https://phite-transcriptome.streamlit.app/">PHITE Transcriptome app</a></p>
+    </div>
+    <div class="entry">
+      <h3>Comparative Evaluation of Conventional Image Analysis Tools and Supervised Machine Learning for 3D Reconstruction of Cerebral Microhemorrhages</h3>
+      <p class="meta">R. Patai*, <b>K. Patel</b>*, et al. <i>GeroScience</i>, April 2025.</p>
+      <p class="plinks"><a href="https://doi.org/10.1007/s11357-025-01634-5">Paper</a></p>
+    </div>
+    <div class="entry">
+      <h3>AI-Driven Histological Detection of Cerebral Microhemorrhages: Assessing the Therapeutic Potential of the Mitochondria-Targeted Antioxidant SS-31</h3>
+      <p class="meta">R. Patai*, <b>K. Patel</b>*, et al. <i>Physiology</i>, May 2025.</p>
+      <p class="plinks"><a href="https://doi.org/10.1152/physiol.2025.40.S1.2029">Abstract</a></p>
+    </div>
+    <div class="entry">
+      <h3>Autonomous Segmentation, Alignment, and Quantification of CMHs in Mouse Brain</h3>
+      <p class="meta"><b>K. Patel</b>, et al. Manuscript in preparation.</p>
+    </div>
+    <p class="meta">* Equal contribution.</p>
+
+    <h2>Labs</h2>
+    <div class="entry">
+      <div class="role-head"><h3>Liu Lab, Johns Hopkins University</h3><time>Nov 2025 – now</time></div>
+      <p class="meta">Research assistant with Dr. Peirong Liu</p>
+      <ul>
+        <li>Built BrainDiff, adapting frozen NeuroVFM and Qwen3-14B backbones with LoRA.</li>
+        <li>Built distributed PyTorch (DDP) training pipelines for multi-GPU workloads.</li>
+        <li>Generated a 109K-instance grounding dataset from public brain imaging data.</li>
+        <li>Combined CLIP embeddings with diffusion models for anatomically guided MRI synthesis.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="role-head"><h3>Oh Lab, OU Health Stephenson Cancer Center</h3><time>May 2024 – Aug 2025</time></div>
+      <p class="meta">Research assistant with Dr. Tae Gyu Oh, in collaboration with the Evans Lab at Salk</p>
+      <ul>
+        <li>Trained a custom GAN to synthesize H&amp;E stains from spatial transcriptomics, on a 3,500-image Xenium dataset I curated.</li>
+        <li>Used DESeq2, PCA and ReliefF feature selection to link muscle gene expression to exercise response.</li>
+        <li>Built PHITE Transcriptome to share the findings.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="role-head"><h3>Csiszar Lab, University of Oklahoma Health Sciences Center</h3><time>May 2022 – Aug 2025</time></div>
+      <p class="meta">Research assistant with Dr. Anna Csiszar</p>
+      <ul>
+        <li>Designed segmentation and elastic atlas-registration pipelines for automated histology analysis.</li>
+        <li>Trained a ResNet-18 on a curated 20,000-image dataset (97% accuracy), cutting manual processing from weeks to under 10 minutes.</li>
+        <li>Fixed a TensorFlow compatibility bug in DeepSlice, an open-source brain-registration package used by 80K researchers.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- PROJECTS -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.proj h3{font-size:21px}
+.proj .role{color:var(--soft);font-size:15px;margin:4px 0 10px}
+.proj p{margin:0}
+.proj .stack{color:var(--soft);font-size:14px;margin-top:12px}
+.proj .plinks{margin-top:auto;padding-top:12px}
+.proj.big{grid-column:1/-1;background:var(--shallow);border-color:transparent}
+.proj.big h3{font-size:28px}
+.more{margin-top:48px}
+.more h2{font-size:26px}
+.more ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 32px}
+.more li{padding:12px 0;border-top:1px solid var(--line)}
+.more li span{color:var(--soft);font-size:14px;display:block}
+</style>
+<main id="projects" class="view" hidden>
+  <section class="wrap" style="padding-block:clamp(36px,6vw,72px) clamp(48px,6vw,80px)">
+    <h1 style="font-size:clamp(36px,5vw,48px)">Projects</h1>
+    <div class="grid">
+      <article class="proj big">
+        <h3>Corpus</h3>
+        <p class="role">Co-founder, April 2026 – now</p>
+        <p>A knowledge graph and AI agent framework that is the memory layer for research labs. It takes in meeting transcripts, experiment data and research documents so a lab's know-how stays when people leave. I built the backend and the researcher-facing features from the ground up. Piloting in 8 labs, accepted to the Johns Hopkins Pava Center FUEL accelerator, and interviewed with a16z, Y Combinator, PearX and Elbow Grease. Built with Parshwa Shah and Aryan Singh.</p>
+        <p class="stack">React, Node.js, FastAPI, PostgreSQL</p>
+      </article>
+      <article class="proj">
+        <h3>BrainDiff and Rad-Δ</h3>
+        <p class="role">Research, 2026</p>
+        <p>A longitudinal vision-language system for brain MRI reports, plus a metric that checks whether reports get the change between scans right.</p>
+        <p class="stack">PyTorch DDP, LoRA, Transformers, MONAI</p>
+        <p class="plinks"><a href="https://github.com/jhuldr/BrainDiff">Code</a><a href="https://arxiv.org/abs/2609.00593">Paper</a></p>
+      </article>
+      <article class="proj">
+        <h3>StrokeCLIP</h3>
+        <p class="role">Research, Liu Lab</p>
+        <p>CLIP-style fine-tuning of BiomedCLIP on about 9,500 brain MRI slices from ATLAS stroke scans. Each slice is captioned from lesion metadata such as side, size, vascular territory and affected structures. The pipeline also adds synthetic lesions from a generative model for hard cases. Image-to-caption Recall@5 reached about 41% among ~750 candidates, up from under 1% for the base model.</p>
+        <p class="stack">PyTorch, BiomedCLIP, FreeSurfer SynthSeg, ANTs</p>
+        <p class="plinks"><a href="https://github.com/kkpatel25/StrokeClip-Public">GitHub</a></p>
+      </article>
+      <article class="proj">
+        <h3>Cohort</h3>
+        <p class="role">HopHacks 2026: Best Healthcare Hack and Auctor AI's From Conversation to Action Prize</p>
+        <p>A clinical trial platform that links a research knowledge graph to live patient matching across 10,000 synthetic patients.</p>
+        <p class="stack">React, Node.js</p>
+        <p class="stack" style="margin-top:auto;padding-top:12px">Code proprietary</p>
+      </article>
+      <article class="proj">
+        <h3>Microbleed quantification</h3>
+        <p class="role">Csiszar Lab, 2025</p>
+        <p>End-to-end batch processing that detects cerebral microbleeds (~97% accuracy), localizes them by atlas region and exports volume and area. It elastically registers consecutive H&amp;E slices to an atlas on its own.</p>
+        <p class="stack">TensorFlow, PyTorch, Python</p>
+        <p class="stack" style="margin-top:auto;padding-top:12px">Code proprietary</p>
+      </article>
+      <article class="proj">
+        <h3>PHITE Transcriptome</h3>
+        <p class="role">Oh Lab, 2025</p>
+        <p>A web app for exploring how muscle gene expression predicts who improves most with exercise training.</p>
+        <p class="stack">Python, Streamlit</p>
+        <p class="plinks"><a href="https://phite-transcriptome.streamlit.app/">Live app</a><a href="https://github.com/kkpatel25/Phite_demo">GitHub</a></p>
+      </article>
+      <article class="proj">
+        <h3>Demand prediction for nonprofits</h3>
+        <p class="role">Technology consultant, Cleats 4 Kids and Vehicles for Change</p>
+        <p>ML demand forecasts with under 5% error and automated heat maps for nonprofits serving 100,000+ people in Oklahoma and Maryland. I also supported Cleats 4 Kids' expansion into Dallas and wrote a 16-page report on ML for nonprofits.</p>
+        <p class="stack">Python, scikit-learn</p>
+        <p class="plinks"><a href="https://github.com/kkpatel25/DemandPredictor">DemandPredictor</a><a href="https://github.com/kkpatel25/NPO-Prediction-Application">NPO app</a></p>
+      </article>
+      <article class="proj">
+        <h3>SentiCare</h3>
+        <p class="role">HopHacks 2025</p>
+        <p>Turns an ordinary webcam into a privacy-first wellness monitor. A custom ResNet model runs on the edge device to track time in bed, sitting, standing or away and to spot falls, so no video leaves the room. Falls trigger a real-time alert on the caregiver's dashboard, and a Gemini-powered engine turns each day's activity into a wellness score and plain-language summaries.</p>
+        <p class="stack">Python, ResNet, React, Firebase, Node.js, Gemini API</p>
+        <p class="plinks"><a href="https://github.com/kiendle/SentiCare">GitHub</a></p>
+      </article>
+      <article class="proj">
+        <h3>Autonomous robot</h3>
+        <p class="role">Science Olympiad Robot Tour, 20th nationally</p>
+        <p>A custom chassis and circuitry, with path planning that talks to an Arduino motor controller over serial.</p>
+        <p class="stack">C++, Python, Arduino, Fusion 360</p>
+        <p class="plinks"><a href="https://github.com/kkpatel25/RobotTour2025">GitHub</a></p>
+      </article>
+      <article class="proj">
+        <h3>Smart Carpool</h3>
+        <p class="role">2022 Congressional App Challenge winner, Oklahoma's 5th District</p>
+        <p>An iOS app that replaces walkie-talkies and manual checks at school pickup with automated, real-time updates.</p>
+        <p class="stack">Swift</p>
+        <p class="plinks"><a href="https://github.com/kkpatel25/SmartCarpool">GitHub</a><a href="https://www.congressionalappchallenge.us/22-ok05/">Congressional App Challenge</a></p>
+      </article>
+    </div>
+
+    <div class="more">
+      <h2>More from my GitHub</h2>
+      <ul>
+        <li><a href="https://github.com/kkpatel25/TextbookTrade">TextbookTrade</a><span>Flask marketplace for students to buy and sell textbooks</span></li>
+        <li>Chess engine<span>Python</span></li>
+        <li>Smooth Acceleration<span>C++ motion control</span></li>
+        <li><a href="https://github.com/kkpatel25/Summer2021">Summer 2021</a><span>Where it started: CS50x and early programming work</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT -->
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:28px 0 0}
+.fact{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.fact b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:26px;line-height:1.1}
+.fact span{color:var(--soft);font-size:14px}
+.tl{list-style:none;margin:24px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(var(--sea),var(--line) 70%,var(--sand))}
+.tl li{position:relative;padding:0 0 30px 52px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--sea);box-shadow:0 0 0 4px var(--bg)}
+.tl li::after{content:"";position:absolute;left:9px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--sea);opacity:.55}
+.tl li:first-child::before{background:var(--sea);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--shallow)}
+.tl li:first-child::after{background:var(--bg);opacity:1}
+.tl time{display:block;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl b{display:block;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:20px;line-height:1.25;margin-top:2px}
+.tl span{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+.inv{margin:8px 0 0;padding-left:1.1em}
+.inv li{margin:8px 0}
+.skills p{margin:6px 0}.skills b{font-weight:600}
+.contact p{margin:6px 0}
+</style>
+<main id="about" class="view" hidden>
+  <section class="wrap page">
+    <h1>About</h1>
+    <p style="font-size:18px;margin-top:16px">I'm Krish, a computer science student at Johns Hopkins with a minor in Computer Integrated Surgery, finishing a year early in 2028.</p>
+    <p>Right now I'm teaching medical AI models to reason about what changes between brain scans over time. I'm also building Corpus, a startup that gives research labs a memory. I'm a certified EMT on the premed track, and I want to work where medicine meets robotics and medical devices.</p>
+    <p>Aside from academics, I'm usually near water. I love beaches and swimming and take any excuse to get to the coast. I speak English, Gujarati and Hindi.</p>
+    <p>If you want to talk about research, startups or medtech, <a href="#contact">get in touch</a>.</p>
+
+    <div class="facts">
+      <div class="fact"><b>4.0</b><span>GPA at Johns Hopkins</span></div>
+      <div class="fact"><b>1 of 161</b><span>U.S. Presidential Scholars, 2025</span></div>
+      <div class="fact"><b>5</b><span>papers and manuscripts</span></div>
+      <div class="fact"><b>36</b><span>ACT</span></div>
+    </div>
+
+    <h2>Honors</h2>
+    <ul class="inv">
+      <li><b>U.S. Presidential Scholar</b>, one of 161 graduating seniors chosen from 3.9 million</li>
+      <li><b>Hodson Trust Scholar</b>, Johns Hopkins merit scholarship given to fewer than 20 incoming students</li>
+      <li><b>HopHacks 2026</b>, Best Healthcare Hack and Auctor AI's From Conversation to Action Prize, for Cohort</li>
+      <li><b>National Merit Scholar</b>, one of 2,500</li>
+      <li><b>Congressional App Challenge</b>, 2022 winner for Oklahoma's 5th District, for Smart Carpool</li>
+      <li><b>ISEF 2025</b> presenter</li>
+      <li><b>Dean's List</b>, every semester</li>
+      <li><b>Phi Beta Kappa Award</b>, Casady School</li>
+      <li><b>Alumni Award</b>, Casady School</li>
+    </ul>
+
+    <h2>Timeline</h2>
+    <ul class="tl">
+      <li><time>Nov 2026</time><b>BrainDiff v2 and Rad-Δ</b><span>Posted the new version on arXiv</span></li>
+      <li><time>Sep 2026</time><b>Won HopHacks</b><span>Best Healthcare Hack and Auctor AI's prize, for Cohort</span></li>
+      <li><time>Aug 2026</time><b>Became an EMT</b><span>NREMT certified</span></li>
+      <li><time>Apr 2026</time><b>Co-founded Corpus</b><span>Later accepted to the Johns Hopkins FUEL accelerator</span></li>
+      <li><time>Nov 2025</time><b>Joined the Liu Lab</b><span>Johns Hopkins, vision-language models for brain MRI</span></li>
+      <li><time>Aug 2025</time><b>Started at Johns Hopkins</b><span>Hodson Trust Scholar, Computer Science and Computer Integrated Surgery</span></li>
+      <li><time>2025</time><b>U.S. Presidential Scholar</b><span>One of 161 nationwide; presented at ISEF and published in GeroScience</span></li>
+      <li><time>2025</time><b>Graduated from Casady School</b><span>Phi Beta Kappa Award and Alumni Award</span></li>
+      <li><time>May 2024</time><b>Joined the Oh Lab</b><span>OU Health Stephenson Cancer Center</span></li>
+      <li><time>2022</time><b>Won the Congressional App Challenge</b><span>Smart Carpool, Oklahoma's 5th District</span></li>
+      <li><time>May 2022</time><b>Started research</b><span>Csiszar Lab at the University of Oklahoma Health Sciences Center</span></li>
+    </ul>
+
+    <h2>Leadership and service</h2>
+    <ul class="inv">
+      <li><b>Hopkins Data Science Club</b>, technical lead</li>
+      <li><b>Science Olympiad</b>: captained 50+ students to the highest state and national placements in my school's history; now write and supervise the Maryland Disease Detectives state exam for MSO@JHU</li>
+      <li><b>Cleats 4 Kids and Vehicles for Change</b>, technology consultant and mentor</li>
+      <li><b>Hodson Scholars Board</b> member</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <p><b>Languages:</b> Python, C++, Java, SQL, Swift, JavaScript/TypeScript, HTML/CSS</p>
+      <p><b>ML and frameworks:</b> PyTorch, TensorFlow, Hugging Face Transformers, MONAI, scikit-learn, React, Node.js, FastAPI, Flask</p>
+      <p><b>Tools:</b> Git, Docker, Linux, HPC clusters, ANTs, DESeq2, Arduino, Raspberry Pi</p>
+    </div>
+
+    <h2 id="contact">Get in touch</h2>
+    <div class="contact">
+      <p>School: <a href="mailto:kpate156@jh.edu">kpate156@jh.edu</a></p>
+      <p>Personal: <a href="mailto:mekrishpatel@gmail.com">mekrishpatel@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/krish-k-patel/">LinkedIn</a> and <a href="https://github.com/kkpatel25">GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);background:var(--shallow);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-block:28px}
+footer a{color:var(--ink);text-decoration:none;margin-right:16px}
+footer a:hover{color:var(--sea)}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Krish Patel</span>
+  <span><a href="https://github.com/kkpatel25">GitHub</a><a href="https://www.linkedin.com/in/krish-k-patel/">LinkedIn</a><a href="mailto:mekrishpatel@gmail.com">Email</a></span>
+</div></footer>
+
+<script>
+{
+  /* ---------- routing ---------- */
+  const views=['home','research','projects','about'];
+  const route=()=>{
+    let h=location.hash.slice(1)||'home';
+    let target=null;
+    if(!views.includes(h)){target=document.getElementById(h);h=target?target.closest('.view')?.id||'home':'home';}
+    views.forEach(v=>document.getElementById(v).hidden=v!==h);
+    document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    const go=()=>{if(target)target.scrollIntoView();else window.scrollTo(0,0)};requestAnimationFrame(go);setTimeout(go,60);
+    if(h==='home')sizeSand();
+  };
+
+  /* ---------- beach ---------- */
+  const cv=document.getElementById('sand'),ctx=cv.getContext('2d');
+  const grain=document.createElement('canvas'),inkC=document.createElement('canvas'),wetC=document.createElement('canvas');
+  const gx=grain.getContext('2d'),ix=inkC.getContext('2d'),wx=wetC.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,dpr=1,dark=false,t=0,visible=true,idle=0;
+  let tideP=-1,lapP=-1,nextLap=4,lapAmp=.16;
+  let tool='draw',last=null,drag=null,wallA=null,wallB=null;
+  let shells=[],pieces=[],pending=[],clk=0;
+  const hints={
+    draw:'Drag to write or draw in the sand.',
+    tower:'Tap the sand to place a tower. Tap a tower again to make it taller.',
+    wall:'Drag between two spots to build a wall.',
+    flag:'Tap a tower to plant a flag on top.'
+  };
+
+  const isDark=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+
+  function buildGrain(){
+    dark=isDark();
+    grain.width=W*dpr;grain.height=H*dpr;gx.setTransform(dpr,0,0,dpr,0,0);
+    gx.fillStyle=dark?'#3b3428':'#ecdfc6';gx.fillRect(0,0,W,H);
+    const n=Math.floor(W*H/5);
+    for(let i=0;i<n;i++){
+      const r=Math.random();
+      gx.fillStyle=r<.5?(dark?'rgba(0,0,0,.18)':'rgba(140,110,60,.16)'):(dark?'rgba(255,240,210,.06)':'rgba(255,255,255,.45)');
+      gx.fillRect(Math.random()*W,Math.random()*H,r<.9?1:1.6,r<.9?1:1.6);
+    }
+  }
+  function sizeSand(){
+    const r=cv.getBoundingClientRect();if(!r.width)return;
+    const nw=r.width,nh=r.height;if(nw===W&&nh===H)return;
+    dpr=Math.min(2,devicePixelRatio||1);
+    const old=document.createElement('canvas');old.width=inkC.width;old.height=inkC.height;old.getContext('2d').drawImage(inkC,0,0);
+    const first=!W;W=nw;H=nh;
+    for(const c of [cv,inkC,wetC]){c.width=W*dpr;c.height=H*dpr}
+    ix.setTransform(dpr,0,0,dpr,0,0);wx.setTransform(dpr,0,0,dpr,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(old.width)ix.drawImage(old,0,0,W,H);
+    buildGrain();
+    if(first)scatterShells(4);
+  }
+
+  /* ---------- water ---------- */
+  const base=()=>Math.max(34,H*.14);
+  const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  const swell=p=>ease(p<.5?p*2:(1-p)*2);         // 0 → 1 → 0
+  function level(){
+    let L=base();
+    if(lapP>=0)L+=swell(lapP)*H*lapAmp;
+    if(tideP>=0)L+=swell(tideP)*(H*1.08-L);
+    return L;
+  }
+  function edge(x,L){return L+7*Math.sin(x/70+t*1.1)+4*Math.sin(x/26-t*1.9)+2*Math.sin(x/11+t*3)}
+  function waterPath(c,L){
+    c.beginPath();c.moveTo(0,-2);c.lineTo(W,-2);
+    for(let x=W;x>=-8;x-=8)c.lineTo(x,edge(x,L));
+    c.closePath();
+  }
+
+  /* ---------- shells ---------- */
+  const shellCols=[['#f4d6cc','#c98f80'],['#f7efe1','#b9a17e'],['#ebc7a6','#a87a55'],['#dbe7f0','#7f9bb2'],['#f2dfe6','#b78797']];
+  function addShell(x,y,instant){
+    if(shells.filter(s=>!s.gone).length>=16)return;
+    shells.push({x,y,k:Math.floor(rnd(0,3)),c:shellCols[Math.floor(rnd(0,shellCols.length))],r:rnd(-.9,.9),s:rnd(1.05,1.4),born:instant?-9:clk,al:1});
+  }
+  // a spot that keeps clear of other shells and of the castle
+  function freeSpot(y0,y1,x0=28,x1=W-28){
+    let best=null,bestD=-1;
+    for(let i=0;i<40;i++){
+      const q={x:rnd(x0,x1),y:rnd(y0,y1)};
+      let d=1e9;
+      for(const s of shells)if(!s.gone)d=Math.min(d,Math.hypot(q.x-s.x,q.y-s.y));
+      for(const s of pending)d=Math.min(d,Math.hypot(q.x-s.x,q.y-s.y));
+      for(const p of pieces){const px=p.kind==='wall'?(p.a.x+p.b.x)/2:p.x,py=p.kind==='wall'?p.a.y:p.y;d=Math.min(d,Math.hypot(q.x-px,q.y-py)-30)}
+      if(d>bestD){bestD=d;best=q}
+      if(d>90)break;
+    }
+    return best;
+  }
+  // spread new shells across the width, one per slice, so they never clump
+  function planShells(n){
+    pending=[];
+    for(let i=0;i<n;i++){const sl=(W-56)/n;pending.push(freeSpot(base()+50,H-26,28+i*sl,28+(i+1)*sl))}
+  }
+  function scatterShells(n){planShells(n);for(const q of pending)addShell(q.x,q.y,true);pending=[]}
+  function drawShell(c,sh){
+    const k=sh.born<0?1:Math.min(1,(clk-sh.born)/.5),pop=k<1?.7+.3*(1-Math.pow(1-k,3)):1;
+    c.save();c.globalAlpha=Math.max(0,Math.min(1,sh.al))*Math.min(1,k*1.6);
+    c.translate(sh.x,sh.y);
+    c.fillStyle=dark?'rgba(0,0,0,.30)':'rgba(70,48,18,.20)';c.beginPath();c.ellipse(2.5*sh.s,3*sh.s,9.5*sh.s*pop,5.5*sh.s*pop,0,0,7);c.fill();
+    c.rotate(sh.r);c.scale(sh.s*pop,sh.s*pop);
+    c.fillStyle=sh.c[0];c.strokeStyle=sh.c[1];c.lineWidth=1;
+    if(sh.k===0){            // scallop
+      c.beginPath();c.moveTo(0,7);c.lineTo(-10,-2);c.quadraticCurveTo(0,-15,10,-2);c.closePath();c.fill();c.stroke();
+      c.beginPath();for(let i=-3;i<=3;i++){c.moveTo(0,7);c.lineTo(i*3,-9+Math.abs(i)*1.6)}c.stroke();
+      c.fillRect(-3,6,6,3);c.strokeRect(-3,6,6,3);
+    }else if(sh.k===1){      // moon snail
+      c.beginPath();c.arc(0,0,8,0,7);c.fill();c.stroke();
+      c.beginPath();for(let a=0;a<12;a+=.3){const r=7-a*.55;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.stroke();
+    }else{                   // clam
+      c.beginPath();c.ellipse(0,0,9,6.5,0,0,7);c.fill();c.stroke();
+      c.beginPath();c.ellipse(0,2,6,3.5,0,Math.PI,0);c.stroke();
+      c.beginPath();c.ellipse(0,3.5,3,1.5,0,Math.PI,0);c.stroke();
+    }
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.4;c.beginPath();c.arc(-1.5,-1.5,4.5,Math.PI*1.1,Math.PI*1.55);c.stroke();
+    c.restore();
+  }
+  const shellAt=p=>{for(let i=shells.length-1;i>=0;i--){const s=shells[i];if(Math.hypot(p.x-s.x,p.y-s.y)<14*s.s)return s}return null};
+
+  /* ---------- sandcastle ---------- */
+  const TW=48,TH=24;
+  const towerW=(p,i)=>TW-i*9;
+  const towerTop=p=>p.y-p.tiers*TH;
+  function towerAt(q){
+    for(let i=pieces.length-1;i>=0;i--){const p=pieces[i];if(p.kind!=='tower')continue;
+      if(Math.abs(q.x-p.x)<TW/2+6&&q.y<p.y+14&&q.y>towerTop(p)-30)return p}
+    return null;
+  }
+  function sandCols(){return dark?{body:'#4d4434',light:'rgba(255,235,200,.10)',shade:'rgba(0,0,0,.30)',dark:'rgba(0,0,0,.45)'}:{body:'#e2cb9f',light:'rgba(255,255,255,.40)',shade:'rgba(120,85,35,.25)',dark:'rgba(90,62,25,.55)'}}
+  function crenel(c,x0,x1,y,col){
+    const n=Math.max(2,Math.round((x1-x0)/12)),w=(x1-x0)/(n*2-1);
+    for(let i=0;i<n;i++){c.fillStyle=col.body;c.fillRect(x0+i*2*w,y-6,w,6);c.fillStyle=col.shade;c.fillRect(x0+i*2*w+w*.6,y-6,w*.4,6)}
+  }
+  function drawTower(c,p,col){
+    c.fillStyle='rgba(60,40,15,.2)';c.beginPath();c.ellipse(p.x+8,p.y+2,TW*.62,8,0,0,7);c.fill();
+    let y=p.y;
+    for(let i=0;i<p.tiers;i++){
+      const w=towerW(p,i),x=p.x-w/2;
+      c.fillStyle=col.body;c.fillRect(x,y-TH,w,TH);
+      c.fillStyle=col.light;c.fillRect(x,y-TH,w*.25,TH);
+      c.fillStyle=col.shade;c.fillRect(x+w*.68,y-TH,w*.32,TH);
+      c.fillStyle=col.shade;c.fillRect(x,y-3,w,3);
+      y-=TH;
+    }
+    const tw=towerW(p,p.tiers-1);crenel(c,p.x-tw/2,p.x+tw/2,y,col);
+    if(p.tiers>1){c.fillStyle=col.dark;c.beginPath();c.moveTo(p.x-6,p.y);c.lineTo(p.x-6,p.y-10);c.arc(p.x,p.y-10,6,Math.PI,0);c.lineTo(p.x+6,p.y);c.fill()}
+    if(p.tiers>2){c.fillStyle=col.dark;c.fillRect(p.x-2,p.y-TH*2+6,4,8)}
+    if(p.flag){
+      const top=y-6;c.strokeStyle=dark?'#c9b48a':'#6b5534';c.lineWidth=1.5;
+      c.beginPath();c.moveTo(p.x,top);c.lineTo(p.x,top-26);c.stroke();
+      const wv=reduce?0:Math.sin(t*4+p.x)*2;
+      c.fillStyle=dark?'#6cb8e6':'#1d6fa3';c.beginPath();c.moveTo(p.x,top-26);c.quadraticCurveTo(p.x+9,top-23+wv,p.x+17,top-21+wv);c.quadraticCurveTo(p.x+9,top-17-wv,p.x,top-16);c.fill();
+    }
+  }
+  function drawWall(c,p,col){
+    const hgt=18,{a,b}=p;
+    c.fillStyle='rgba(60,40,15,.18)';c.beginPath();c.moveTo(a.x+6,a.y+3);c.lineTo(b.x+6,b.y+3);c.lineTo(b.x+6,b.y-2);c.lineTo(a.x+6,a.y-2);c.fill();
+    c.fillStyle=col.body;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineTo(b.x,b.y-hgt);c.lineTo(a.x,a.y-hgt);c.closePath();c.fill();
+    c.fillStyle=col.shade;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineTo(b.x,b.y-5);c.lineTo(a.x,a.y-5);c.fill();
+    const len=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(2,Math.round(len/14));
+    for(let i=0;i<n;i++){const f0=i/n,f1=(i+.5)/n;const x0=a.x+(b.x-a.x)*f0,y0=a.y+(b.y-a.y)*f0-hgt,x1=a.x+(b.x-a.x)*f1,y1=a.y+(b.y-a.y)*f1-hgt;
+      c.fillStyle=col.body;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x1,y1-6);c.lineTo(x0,y0-6);c.fill()}
+  }
+  const baseY=p=>p.kind==='wall'?Math.max(p.a.y,p.b.y):p.y;
+
+  /* ---------- input ---------- */
+  const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const dry=q=>q.y>edge(q.x,level())+16;
+  function groove(a,b){
+    ix.globalCompositeOperation='source-over';ix.lineCap=ix.lineJoin='round';
+    const seg=(dx,dy,w,c)=>{ix.strokeStyle=c;ix.lineWidth=w;ix.beginPath();ix.moveTo(a.x+dx,a.y+dy);ix.lineTo(b.x+dx,b.y+dy);ix.stroke()};
+    seg(-1.5,-1.5,9,dark?'rgba(255,240,210,.10)':'rgba(255,255,255,.55)');
+    seg(1.2,1.2,8,dark?'rgba(0,0,0,.35)':'rgba(120,88,40,.30)');
+    seg(0,0,4,dark?'rgba(0,0,0,.30)':'rgba(105,78,38,.28)');
+  }
+  cv.addEventListener('pointerdown',e=>{
+    cv.setPointerCapture(e.pointerId);idle=0;const p=pos(e);
+    const sh=shellAt(p);
+    if(sh){drag={sh,dx:sh.x-p.x,dy:sh.y-p.y};shells.splice(shells.indexOf(sh),1);shells.push(sh);return}
+    if(tool==='draw'){last=p;groove(p,{x:p.x+.1,y:p.y+.1})}
+    else if(tool==='tower'){
+      const tw=towerAt(p);
+      if(tw){if(tw.tiers<4)tw.tiers++}
+      else if(dry(p))pieces.push({kind:'tower',x:p.x,y:p.y,tiers:1,flag:false,al:1});
+    }
+    else if(tool==='wall'){if(dry(p)){wallA=p;wallB=p}}
+    else if(tool==='flag'){const tw=towerAt(p);if(tw)tw.flag=!tw.flag}
+  });
+  cv.addEventListener('pointermove',e=>{
+    const p=pos(e);
+    if(drag){drag.sh.x=Math.max(8,Math.min(W-8,p.x+drag.dx));drag.sh.y=Math.max(8,Math.min(H-8,p.y+drag.dy));idle=0;return}
+    if(last){groove(last,p);last=p;idle=0;return}
+    if(wallA){wallB=p;return}
+    cv.style.cursor=shellAt(p)?'grab':(tool==='draw'?'crosshair':'pointer');
+  });
+  const up=()=>{
+    if(wallA&&wallB&&Math.hypot(wallB.x-wallA.x,wallB.y-wallA.y)>18){
+      const [a,b]=wallA.x<wallB.x?[wallA,wallB]:[wallB,wallA];pieces.push({kind:'wall',a,b,al:1});
+    }
+    last=null;drag=null;wallA=wallB=null;
+  };
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{
+    tool=b.dataset.tool;
+    document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    document.getElementById('hint').textContent=hints[tool];
+  }));
+  document.getElementById('hint').textContent=hints.draw;
+
+  /* ---------- frame ---------- */
+  function frame(dt){
+    const L=level();
+    // the water smooths the sand and darkens it
+    ix.globalCompositeOperation='destination-out';waterPath(ix,L+3);ix.fillStyle='#000';ix.fill();
+    wx.globalCompositeOperation='destination-out';wx.fillStyle='rgba(0,0,0,.025)';wx.fillRect(0,0,W,H);
+    wx.globalCompositeOperation='source-over';waterPath(wx,L+10);wx.fillStyle=dark?'rgba(0,0,0,.10)':'rgba(110,82,40,.10)';wx.fill();
+    // waves knock things over
+    for(const p of pieces){
+      const covered=p.kind==='wall'?Math.min(p.a.y,p.b.y)<edge((p.a.x+p.b.x)/2,L):p.y<edge(p.x,L)+4;
+      if(covered)p.al=(p.al??1)-dt*1.6;
+    }
+    pieces=pieces.filter(p=>(p.al??1)>0);
+    for(const s of shells){if(s!==drag?.sh&&s.y<edge(s.x,L)-2)s.gone=true;if(s.gone)s.al-=dt*2.2}
+    shells=shells.filter(s=>s.al>0);
+    // shells the tide brought settle as the water uncovers them
+    pending=pending.filter(q=>{if(tideP>=.5&&q.y>edge(q.x,L)+6){addShell(q.x,q.y);return false}return true});
+
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(grain,0,0,W,H);
+    ctx.globalAlpha=.32;ctx.drawImage(wetC,0,0,W,H);ctx.globalAlpha=1;
+    ctx.drawImage(inkC,0,0,W,H);
+    for(const s of shells)if(s!==drag?.sh)drawShell(ctx,s);
+    const col=sandCols();
+    const sorted=[...pieces];if(wallA&&wallB)sorted.push({kind:'wall',a:wallA,b:wallB,al:.5});
+    sorted.sort((a,b)=>baseY(a)-baseY(b));
+    for(const p of sorted){ctx.globalAlpha=Math.max(0,p.al??1);p.kind==='wall'?drawWall(ctx,p,col):drawTower(ctx,p,col)}
+    ctx.globalAlpha=1;
+    if(drag)drawShell(ctx,drag.sh);
+
+    const g=ctx.createLinearGradient(0,0,0,L+12);
+    if(dark){g.addColorStop(0,'rgba(10,40,66,.97)');g.addColorStop(1,'rgba(40,110,150,.78)')}
+    else{g.addColorStop(0,'rgba(29,111,163,.95)');g.addColorStop(1,'rgba(120,196,226,.78)')}
+    waterPath(ctx,L);ctx.fillStyle=g;ctx.fill();
+    ctx.lineJoin='round';
+    ctx.beginPath();for(let x=-8;x<=W+8;x+=8){const y=edge(x,L);x<0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+    ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.stroke();
+    ctx.beginPath();for(let x=-8;x<=W+8;x+=8){const y=edge(x+30,L)-9;x<0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.5;ctx.stroke();
+  }
+
+  let prev=performance.now();
+  function loop(now){
+    const dt=Math.min(.05,(now-prev)/1000);prev=now;clk+=dt;
+    if(W&&visible&&!document.getElementById('home').hidden){
+      if(!reduce){
+        t+=dt;
+        // small waves that sometimes leave a shell behind
+        if(lapP<0&&tideP<0){nextLap-=dt;if(nextLap<=0){lapP=0;lapAmp=rnd(.08,.2)}}
+        if(lapP>=0){
+          const was=lapP;lapP+=dt/3;
+          if(was<.5&&lapP>=.5&&Math.random()<.7){const q=freeSpot(level(),level()+20);if(q){q.y=edge(q.x,level())+rnd(8,18);addShell(q.x,q.y)}}
+          if(lapP>=1){lapP=-1;nextLap=rnd(6,11)}
+        }
+        if(tideP>=0){
+          const was=tideP;tideP+=dt/3.4;
+          if(was<.5&&tideP>=.5)planShells(Math.floor(rnd(4,7)));
+          if(tideP>=1){tideP=-1;for(const q of pending)addShell(q.x,q.y);pending=[]}
+        }
+        idle+=dt;if(idle>60&&tideP<0&&!last&&!drag){tideP=0;lapP=-1;idle=0}
+      }
+      frame(dt);
+    }
+    requestAnimationFrame(loop);
+  }
+  function bringTide(){
+    idle=0;
+    if(reduce){ix.globalCompositeOperation='source-over';ix.clearRect(0,0,W,H);pieces=[];shells=[];scatterShells(5);return}
+    if(tideP<0){tideP=0;lapP=-1}
+  }
+  document.getElementById('tide').addEventListener('click',bringTide);
+
+  new ResizeObserver(sizeSand).observe(document.getElementById('shore'));
+  const seen=new IntersectionObserver(es=>{visible=es[0].isIntersecting});seen.observe(cv);
+  const themeObs=new MutationObserver(()=>{if(W)buildGrain()});
+  themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(W)buildGrain()});
+
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+  /* ---------- rotating photos ---------- */
+  {
+    const imgs=[...document.querySelectorAll('#photos img')],dots=document.querySelector('#photos .dots');
+    let cur=0,timer=null;
+    imgs.forEach((im,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show photo '+(i+1));b.addEventListener('click',()=>{show(i);restart()});dots.appendChild(b)});
+    const show=i=>{cur=(i+imgs.length)%imgs.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===cur));[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===cur)))};
+    const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>show(cur+1),4500)};
+    const fig=document.getElementById('photos');
+    fig.addEventListener('mouseenter',()=>clearInterval(timer));fig.addEventListener('mouseleave',restart);
+    show(0);restart();
+  }
+  addEventListener('hashchange',route);
+  route();
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
